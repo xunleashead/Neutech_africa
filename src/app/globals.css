@@ -98,3 +98,9 @@
 .animate-blob {
   animation: blob 7s infinite;
 }
+
+/* Hide Next.js dev badge (floating "N") in local/dev previews */
+[data-next-badge-root],
+[data-next-badge] {
+  display: none !important;
+}

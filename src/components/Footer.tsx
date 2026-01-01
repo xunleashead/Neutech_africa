@@ -6,9 +6,9 @@ export default function Footer() {
   const quickLinks = [
     { href: "/", label: "Home" },
     { href: "/about", label: "About" },
-    { href: "#services", label: "Services" },
+    { href: "/services", label: "Services" },
     { href: "#resources", label: "Resources" },
-    { href: "#contact", label: "Contact" },
+    { href: "/#contact", label: "Contact" },
   ];
 
   return (

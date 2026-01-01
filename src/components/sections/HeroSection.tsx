@@ -1,8 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
+import LinkButton from "@/components/ui/link-button";
 import { ArrowRight, Sparkles } from "lucide-react";
 
 export default function HeroSection() {
@@ -71,14 +70,14 @@ export default function HeroSection() {
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Link>
             </Button>
-            <Button
-              asChild
+            <LinkButton
+              href="/about"
               size="lg"
               variant="outline"
-              className="border-gray-600 text-white hover:bg-white/10 px-8 py-6 text-lg"
+              className="border-white/40 text-white bg-white/5 hover:bg-white/10 px-8 py-6 text-lg backdrop-blur-sm"
             >
-              <Link href="/about">Learn More</Link>
-            </Button>
+              Learn More
+            </LinkButton>
           </motion.div>
 
           {/* Stats */}

@@ -47,6 +47,18 @@ export const services = [
     description: "Transform raw data into actionable insights with advanced analytics and predictive modeling.",
     icon: "database",
   },
+  {
+    id: 5,
+    title: "Network Engineering",
+    description: "Design and implement scalable, resilient network infrastructures tailored to your organizational needs.",
+    icon: "server",
+  },
+  {
+    id: 6,
+    title: "Network Security",
+    description: "Protect and harden your network with proactive security measures, monitoring, and incident response.",
+    icon: "lock",
+  },
 ];
 
 export const resources = [

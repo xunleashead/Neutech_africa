@@ -1,9 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
+import LinkButton from "@/components/ui/link-button";
 import { Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -20,9 +19,9 @@ export default function Header() {
   const navLinks = [
     { href: "/", label: "Home" },
     { href: "/about", label: "About" },
-    { href: "#services", label: "Services" },
+    { href: "/services", label: "Services" },
     { href: "#resources", label: "Resources" },
-    { href: "#contact", label: "Contact" },
+    { href: "/#contact", label: "Contact" }
   ];
 
   return (
@@ -36,10 +35,10 @@ export default function Header() {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2">
+          <Link href="/" className="flex items-center space-x-2 group">
             <div className="text-2xl md:text-3xl font-bold">
-              <span className="text-white">NeuTech</span>
-              <span className="text-blue-500">Africa</span>
+              <span className={`${isScrolled ? "text-foreground hover:opacity-90" : "text-gray-300 group-hover:text-white"} transition-colors duration-200`}>NeuTech</span>
+              <span className={`${isScrolled ? "text-foreground hover:opacity-90" : "text-gray-300 group-hover:text-white"} transition-colors duration-200 ml-1`}>Africa</span>
             </div>
           </Link>
 
@@ -49,7 +48,7 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-gray-300 hover:text-white transition-colors duration-200 font-medium"
+                className={`${isScrolled ? "text-foreground hover:opacity-90" : "text-gray-300 hover:text-white"} transition-colors duration-200 font-medium`}
               >
                 {link.label}
               </Link>
@@ -58,9 +57,9 @@ export default function Header() {
 
           {/* CTA Button - Desktop */}
           <div className="hidden md:block">
-            <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700">
-              <Link href="#contact">Get Started</Link>
-            </Button>
+            <LinkButton href="/#contact" size="lg" className="bg-blue-600 hover:bg-blue-700">
+              Get Started
+            </LinkButton>
           </div>
 
           {/* Mobile Menu Button */}
@@ -80,18 +79,16 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="block px-4 py-3 text-gray-300 hover:text-white hover:bg-white/10 transition-colors duration-200"
+                className={`${isScrolled ? "block px-4 py-3 text-foreground hover:opacity-90" : "block px-4 py-3 text-gray-300 hover:text-white hover:bg-white/10"} transition-colors duration-200`}
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 {link.label}
               </Link>
             ))}
             <div className="px-4 py-3">
-              <Button asChild className="w-full bg-blue-600 hover:bg-blue-700">
-                <Link href="#contact" onClick={() => setIsMobileMenuOpen(false)}>
-                  Get Started
-                </Link>
-              </Button>
+              <LinkButton href="/#contact" className="w-full bg-blue-600 hover:bg-blue-700" onClick={() => setIsMobileMenuOpen(false)}>
+                Get Started
+              </LinkButton>
             </div>
           </nav>
         )}

@@ -1,8 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
+import LinkButton from "@/components/ui/link-button";
 import { CheckCircle2 } from "lucide-react";
 
 export default function AboutPreview() {
@@ -49,9 +48,9 @@ export default function AboutPreview() {
               ))}
             </ul>
 
-            <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700">
-              <Link href="/about">Learn More About Us</Link>
-            </Button>
+            <LinkButton href="/about" size="lg" className="bg-blue-600 hover:bg-blue-700">
+              Learn More About Us
+            </LinkButton>
           </motion.div>
 
           {/* Image/Stats */}

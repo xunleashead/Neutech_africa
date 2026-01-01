@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Shield, Code, Brain, Database } from "lucide-react";
+import { Shield, Code, Brain, Database, Server, Lock } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { services } from "@/data/content";
 
@@ -10,6 +10,8 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   code: Code,
   brain: Brain,
   database: Database,
+  server: Server,
+  lock: Lock,
 };
 
 export default function ServicesSection() {
@@ -34,7 +36,7 @@ export default function ServicesSection() {
         </motion.div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
           {services.map((service, index) => {
             const Icon = iconMap[service.icon];
             return (
